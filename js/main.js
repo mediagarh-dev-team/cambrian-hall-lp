@@ -10,13 +10,14 @@
   }
 
   if (video) {
-    // Hide when video finishes playing
-    video.addEventListener('ended', () => {
-      // Small delay to ensure last frame is visible
-      setTimeout(hide, 100);
+    const HIDE_AT = 6.5; // seconds before end (7s video → hide at 6.5s)
+
+    video.addEventListener('timeupdate', function () {
+      if (video.currentTime >= HIDE_AT) hide();
     });
 
-    // Fallback: if video fails to load
+    // Fallbacks
+    video.addEventListener('ended', hide);
     video.addEventListener('error', hide);
   } else {
     hide();
@@ -54,7 +55,7 @@
         }
       });
     },
-    { threshold: 0.15 },
+    { threshold: 0.05, rootMargin: '0px 0px -40px 0px' },
   );
   io.observe(footer);
 })();

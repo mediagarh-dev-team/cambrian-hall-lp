@@ -1,0 +1,19 @@
+Options -Indexes
+
+# ── Remove .html extension from URLs ──────────────────────────────────────────
+# Allows accessing /thank-you instead of /thank-you.html
+# and /index instead of /index.html
+
+RewriteEngine On
+
+# If the request is already a real file or directory, serve it directly
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# If the request + .html IS a file, rewrite internally (no redirect)
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# ── Redirect: if someone types URL WITH .html, redirect to clean URL ──────────
+RewriteCond %{THE_REQUEST} ^[A-Z]+\s/([^?]+)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]

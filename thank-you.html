@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thank You – Cambrian Hall</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=supreme@300,400,500,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+
+    <style>
+      :root {
+        --navy: #0a2645;
+        --yellow: #ffc700;
+        --accent: #0e9fd8;
+        --card-bg: #e9f6fd;
+        --card-border: #cde7f4;
+        --muted: rgba(10, 38, 69, 0.6);
+        --ff-head: 'Supreme', sans-serif;
+        --ff-body: 'Poppins', sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--ff-body);
+        color: var(--navy);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0fdf4 100%);
+        overflow-x: hidden;
+      }
+
+      /* ── Header ── */
+      .ty-header {
+        padding: 24px clamp(16px, 5vw, 80px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(14, 159, 216, 0.12);
+      }
+      .ty-header img {
+        height: 44px;
+        width: auto;
+        display: block;
+      }
+      .ty-header-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 50px;
+        padding: 6px 14px;
+      }
+      .ty-header-tag .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #22c55e;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+      }
+
+      /* ── Main ── */
+      .ty-main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(40px, 6vh, 80px) clamp(16px, 5vw, 40px);
+      }
+      .ty-card {
+        width: 100%;
+        max-width: 600px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 28px;
+        padding: clamp(32px, 5vw, 56px);
+        box-shadow:
+          0 4px 6px rgba(10, 38, 69, 0.04),
+          0 20px 60px rgba(10, 38, 69, 0.1);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        text-align: center;
+        animation: cardUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      }
+      @keyframes cardUp {
+        from { opacity: 0; transform: translateY(32px); }
+        to   { opacity: 1; transform: none; }
+      }
+
+      /* checkmark icon */
+      .ty-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        display: grid;
+        place-items: center;
+        margin: 0 auto 24px;
+        box-shadow: 0 8px 24px rgba(34, 197, 94, 0.35);
+        animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+      }
+      @keyframes popIn {
+        from { opacity: 0; transform: scale(0.4); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+      .ty-icon i {
+        font-size: 32px;
+        color: #fff;
+      }
+
+      .ty-card h1 {
+        font-family: var(--ff-head);
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        font-weight: 500;
+        color: var(--navy);
+        line-height: 1.2;
+        margin-bottom: 10px;
+      }
+      .ty-name {
+        color: var(--accent);
+      }
+      .ty-subtitle {
+        font-size: clamp(14px, 2vw, 16px);
+        line-height: 1.65;
+        color: var(--muted);
+        max-width: 440px;
+        margin: 0 auto 32px;
+      }
+
+      /* detail rows */
+      .ty-details {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 36px;
+        text-align: left;
+      }
+      .ty-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 18px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+      }
+      .ty-row-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--accent);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .ty-row-icon i {
+        font-size: 16px;
+        color: #fff;
+      }
+      .ty-row-label {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+        display: block;
+        margin-bottom: 2px;
+      }
+      .ty-row-val {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--navy);
+      }
+
+      /* back button */
+      .btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 24px;
+        min-height: 52px;
+        background: var(--navy);
+        color: #fff;
+        font-family: var(--ff-body);
+        font-size: 15px;
+        font-weight: 500;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .btn-back:hover {
+        background: var(--accent);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(14, 159, 216, 0.35);
+      }
+      .btn-back i {
+        font-size: 14px;
+        transition: transform 0.3s ease;
+      }
+      .btn-back:hover i {
+        transform: translateX(-3px);
+      }
+
+      /* ── Footer ── */
+      .ty-footer {
+        padding: 20px clamp(16px, 5vw, 80px);
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.5);
+        border-top: 1px solid rgba(10, 38, 69, 0.08);
+      }
+
+      /* fallback if no params */
+      .ty-fallback {
+        display: none;
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Header -->
+    <header class="ty-header">
+      <a href="index.html">
+        <img src="images/logo.svg" alt="Cambrian Hall" />
+      </a>
+      <span class="ty-header-tag">
+        <span class="dot"></span>
+        Submission Received
+      </span>
+    </header>
+
+    <!-- Main -->
+    <main class="ty-main">
+      <div class="ty-card">
+
+        <!-- Check icon -->
+        <div class="ty-icon">
+          <i class="bi bi-check-lg"></i>
+        </div>
+
+        <!-- Heading -->
+        <h1>Thank You, <span class="ty-name" id="displayName">there</span>!</h1>
+        <p class="ty-subtitle">
+          Your enquiry has been received. Our admissions team will get in touch with you shortly.
+        </p>
+
+        <!-- Detail rows -->
+        <div class="ty-details">
+          <div class="ty-row" id="rowName">
+            <span class="ty-row-icon"><i class="bi bi-person-fill"></i></span>
+            <div>
+              <span class="ty-row-label">Full Name</span>
+              <span class="ty-row-val" id="detailName">—</span>
+            </div>
+          </div>
+          <div class="ty-row" id="rowEmail">
+            <span class="ty-row-icon"><i class="bi bi-envelope-fill"></i></span>
+            <div>
+              <span class="ty-row-label">Email Address</span>
+              <span class="ty-row-val" id="detailEmail">—</span>
+            </div>
+          </div>
+          <div class="ty-row" id="rowPhone">
+            <span class="ty-row-icon"><i class="bi bi-telephone-fill"></i></span>
+            <div>
+              <span class="ty-row-label">Mobile Number</span>
+              <span class="ty-row-val" id="detailPhone">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Back button -->
+        <a href="index.html" class="btn-back">
+          <i class="bi bi-arrow-left"></i>
+          Back to Home
+        </a>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="ty-footer">
+      © 2026 Cambrian Hall, Dehradun. All Rights Reserved.
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+
+        const name  = params.get('name')  || '';
+        const email = params.get('email') || '';
+        const phone = params.get('phone') || params.get('mobile') || '';
+
+        // Sanitise — strip any HTML tags
+        function clean(str) {
+          const div = document.createElement('div');
+          div.textContent = str;
+          return div.innerHTML;
+        }
+
+        // Heading name
+        const firstName = name.trim().split(' ')[0];
+        if (firstName) {
+          document.getElementById('displayName').innerHTML = clean(firstName);
+        }
+
+        // Detail rows
+        if (name.trim()) {
+          document.getElementById('detailName').textContent = name.trim();
+        } else {
+          document.getElementById('rowName').style.display = 'none';
+        }
+
+        if (email.trim()) {
+          document.getElementById('detailEmail').textContent = email.trim();
+        } else {
+          document.getElementById('rowEmail').style.display = 'none';
+        }
+
+        if (phone.trim()) {
+          document.getElementById('detailPhone').textContent = phone.trim();
+        } else {
+          document.getElementById('rowPhone').style.display = 'none';
+        }
+      })();
+    </script>
+
+  </body>
+</html>
