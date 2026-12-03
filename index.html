@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cambrian Hall – Results & About</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <!-- Fonts: Supreme (headings) + Poppins (content) -->
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=supreme@300,400,500,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- ================= INTRO LOADER ================= -->
+    <div class="intro-loader" id="introLoader" aria-hidden="true">
+      <video class="intro-video" src="images/intro-loading.webm" autoplay muted playsinline preload="auto"></video>
+    </div>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <!-- Background: crossfade every 5s (data-interval in ms) -->
+      <div class="hero-bg" data-fade-slider data-interval="5000">
+        <img
+          class="fade-slide active"
+          src="images/hero-img-1.webp"
+          alt="Student reading in the Cambrian Hall library"
+        />
+        <img class="fade-slide" src="images/hero-img-2.webp" alt="Cambrian Hall students in class" />
+        <img class="fade-slide" src="images/hero-img-3.webp" alt="Cambrian Hall campus" />
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-wrap">
+        <!-- Top: logo + Apply Now -->
+        <header class="hero-top">
+          <a href="#" class="hero-logo hero-anim" style="--d: 0.1s">
+            <img src="images/logo.svg" alt="Cambrian Hall – To Greater Heights" />
+          </a>
+          <a href="#enquire" class="btn-apply hero-anim" style="--d: 0.2s"
+            >Apply Now <i class="bi bi-arrow-up-right"></i
+          ></a>
+        </header>
+
+        <!-- Bottom: content -->
+        <div class="hero-content">
+          <span class="hero-badge hero-anim" style="--d: 0.3s"><i class="dot"></i>Admissions Open</span>
+          <h1 class="hero-anim" style="--d: 0.4s">A Legacy of Learning in Dehradun</h1>
+          <p class="hero-sub hero-anim" style="--d: 0.5s">
+            Cambrian Hall, Dehradun – A Co-educational Day &amp; Boarding School, since 1954
+          </p>
+          <div class="hero-btns hero-anim" style="--d: 0.6s">
+            <a href="#enquire" class="btn-enquire btn-enquire--hero">
+              Enquire Now
+              <span class="arrow"><i class="bi bi-arrow-up-right"></i><i class="bi bi-arrow-up-right"></i></span>
+            </a>
+            <a href="##enquire" class="btn-ghost">Schedule a School Visit</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="enq-dock" id="enqDock">
+      <div class="enq-side">
+        <button type="button" class="enq-tab" aria-expanded="false" aria-controls="enqPanel">Admission Enquiry</button>
+        <a
+          class="wa-btn"
+          href="https://wa.me/917456064141"
+          target="_blank"
+          rel="noopener"
+          aria-label="Chat on WhatsApp"
+        >
+          <i class="bi bi-whatsapp"></i>
+        </a>
+      </div>
+
+      <div class="enq-panel" id="enqPanel">
+        <button type="button" class="enq-close" aria-label="Close enquiry form"><i class="bi bi-x-lg"></i></button>
+        <span class="enq-eyebrow">Admissions</span>
+        <h2 class="enq-title">Admission Enquiry</h2>
+
+        <form id="enqForm" action="#" method="post" novalidate>
+          <div class="enq-field">
+            <label for="enqName">Parent's Name</label>
+            <input
+              type="text"
+              id="enqName"
+              name="name"
+              placeholder="Enter your full name"
+              required
+              autocomplete="name"
+            />
+          </div>
+          <div class="enq-field">
+            <label for="enqPhone">Phone Number</label>
+            <input type="tel" id="enqPhone" name="phone" placeholder="+91 00000 00000" required autocomplete="tel" />
+          </div>
+          <div class="enq-field">
+            <label for="enqClass">Class Applying For</label>
+            <select id="enqClass" name="class" required>
+              <option value="" selected disabled>Select class</option>
+              <option>Nursery</option>
+              <option>LKG</option>
+              <option>UKG</option>
+              <option>Class I</option>
+              <option>Class II</option>
+              <option>Class III</option>
+              <option>Class IV</option>
+              <option>Class V</option>
+              <option>Class VI</option>
+              <option>Class VII</option>
+              <option>Class VIII</option>
+              <option>Class IX</option>
+              <option>Class X</option>
+              <option>Class XI</option>
+              <option>Class XII</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-enquire btn-enquire--form">
+            Submit Enquiry
+            <span class="arrow"><i class="bi bi-arrow-up-right"></i><i class="bi bi-arrow-up-right"></i></span>
+          </button>
+        </form>
+      </div>
+    </aside>
+    <!-- ================= SECTION 1 : RESULTS ================= -->
+    <section class="results" id="results">
+      <!-- Your bottom-left background image: change src -->
+      <img class="results-deco" src="images/bg-shap-1.svg" alt="" onerror="this.style.display = 'none'" />
+
+      <div class="container-cb">
+        <div class="row g-4 g-lg-5 align-items-start">
+          <div class="col-12 col-lg-4">
+            <span class="pill"><i class="bi bi-bar-chart-fill"></i>Our results</span>
+            <h2>Seventy years of results that speak</h2>
+            <p class="lead-text">Cambrian Hall, Dehradun – a co-educational day &amp; boarding school, since 1954.</p>
+
+            <a href="#enquire" class="btn-enquire">
+              Enquire Now
+              <span class="arrow"><i class="bi bi-arrow-up-right"></i><i class="bi bi-arrow-up-right"></i></span>
+            </a>
+
+            <span class="divider"></span>
+            <p class="tagline">Educating young minds in Dehradun</p>
+          </div>
+
+          <div class="col-12 col-lg-8">
+            <div class="row g-3">
+              <div class="col-12">
+                <div class="stat-card">
+                  <div class="stat-label"><i class="bi bi-mortarboard"></i>Admissions</div>
+                  <div class="stat-num" data-count="98" data-suffix="%" aria-label="98%"></div>
+                  <div class="stat-caption">University Acceptance Rate</div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <div class="stat-card">
+                  <div class="stat-label"><i class="bi bi-award"></i>Legacy</div>
+                  <div class="stat-num" data-count="70" data-suffix="+" aria-label="70+"></div>
+                  <div class="stat-caption">Years of Excellence</div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <div class="stat-card">
+                  <div class="stat-label"><i class="bi bi-trophy"></i>Success</div>
+                  <div class="stat-num" data-count="97.4" data-suffix="%" aria-label="97.4%"></div>
+                  <div class="stat-caption">Student Success Rate</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 2 : ABOUT ================= -->
+    <section class="about" id="about">
+      <div class="container-cb">
+        <div class="row g-3 align-items-end mb-4 mb-lg-5">
+          <div class="col-12 col-lg-8">
+            <span class="pill"><i class="bi bi-bar-chart-fill"></i>About Cambrian Hall</span>
+            <h2>An Education That Goes Beyond Academics</h2>
+          </div>
+          <div class="col-12 col-lg-4">
+            <p class="about-text ms-lg-auto">
+              For over 70 years, Cambrian Hall has nurtured students through meaningful learning experiences, strong
+              values and opportunities to grow.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-3 g-xl-4">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="glass-card">
+              <div class="img-wrap">
+                <img src="images/academics-img-1.webp" alt="Academic excellence" loading="lazy" />
+              </div>
+              <h3>Academic Excellence &amp; Personalised Learning</h3>
+              <ul>
+                <li><i class="bi bi-check-circle-fill"></i>Experienced faculty</li>
+                <li><i class="bi bi-check-circle-fill"></i>Individual attention</li>
+                <li><i class="bi bi-check-circle-fill"></i>Critical thinking and problem-solving</li>
+              </ul>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="glass-card">
+              <div class="img-wrap">
+                <img src="images/academics-img-2.webp" alt="Character building" loading="lazy" />
+              </div>
+              <h3>Character Building &amp; Core Values</h3>
+              <ul>
+                <li><i class="bi bi-check-circle-fill"></i>Social-emotional learning</li>
+                <li><i class="bi bi-check-circle-fill"></i>Empathy and respect</li>
+                <li><i class="bi bi-check-circle-fill"></i>Responsible citizenship</li>
+              </ul>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="glass-card">
+              <div class="img-wrap"><img src="images/academics-img-3.webp" alt="Green campus" loading="lazy" /></div>
+              <h3>A Green Campus Designed for Tomorrow</h3>
+              <ul>
+                <li><i class="bi bi-check-circle-fill"></i>Serene campus environment</li>
+                <li><i class="bi bi-check-circle-fill"></i>Modern learning facilities</li>
+                <li><i class="bi bi-check-circle-fill"></i>Sports and co-curricular activities</li>
+              </ul>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="glass-card">
+              <div class="img-wrap">
+                <img src="images/academics-img-4.webp" alt="Future readiness" loading="lazy" />
+              </div>
+              <h3>Awareness &amp; Future Readiness</h3>
+              <ul>
+                <li><i class="bi bi-check-circle-fill"></i>NEP 2020-aligned learning</li>
+                <li><i class="bi bi-check-circle-fill"></i>MUN, debates and leadership</li>
+                <li><i class="bi bi-check-circle-fill"></i>Career guidance and life skills</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="academics" id="academics">
+      <!-- Heading + description: 1420 container -->
+      <div class="container-cb">
+        <div class="row g-3 align-items-end sec-head">
+          <div class="col-12 col-lg-6">
+            <span class="pill"><i class="bi bi-bar-chart-fill"></i>Academics</span>
+            <h2>Building Strong Foundations for a Brighter Future</h2>
+          </div>
+          <div class="col-12 col-lg-6">
+            <p class="sec-desc ms-lg-auto">
+              At Cambrian Hall, every stage of education brings new opportunities to learn and grow. The academic
+              journey combines structured learning, independent thinking and practical experiences.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards: 1800 max container -->
+      <div class="container-wide">
+        <div class="level-grid">
+          <article class="level-card" tabindex="0">
+            <img class="level-img" src="images/foundation-img-1.webp" alt="Early Years students" loading="lazy" />
+            <a href="#" class="level-arrow" aria-label="Know more about Early Years"
+              ><i class="bi bi-arrow-up-right"></i
+            ></a>
+            <div class="level-head">
+              <span class="level-tag">Nursery – UKG</span>
+              <h3>Early Years</h3>
+            </div>
+            <div class="level-desc">
+              <ul>
+                <li>Play-based learning and early exploration.</li>
+                <li>Development of language and communication skills.</li>
+                <li>Building early literacy and numeracy foundations.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="level-card" tabindex="0">
+            <img class="level-img" src="images/foundation-img-2.webp" alt="Primary School students" loading="lazy" />
+            <a href="#" class="level-arrow" aria-label="Know more about Primary School"
+              ><i class="bi bi-arrow-up-right"></i
+            ></a>
+            <div class="level-head">
+              <span class="level-tag">Classes I – V</span>
+              <h3>Primary School</h3>
+            </div>
+            <div class="level-desc">
+              <ul>
+                <li>Inquiry-based and activity-oriented learning.</li>
+                <li>Development of critical thinking and problem-solving.</li>
+                <li>Building strong foundations across subjects.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="level-card" tabindex="0">
+            <img class="level-img" src="images/foundation-img-3.webp" alt="Middle School students" loading="lazy" />
+            <a href="#" class="level-arrow" aria-label="Know more about Middle School"
+              ><i class="bi bi-arrow-up-right"></i
+            ></a>
+            <div class="level-head">
+              <span class="level-tag">Classes VI – VIII</span>
+              <h3>Middle School</h3>
+            </div>
+            <div class="level-desc">
+              <ul>
+                <li>Strengthening conceptual understanding.</li>
+                <li>Encouraging research and independent learning.</li>
+                <li>Developing collaboration and communication skills.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="level-card" tabindex="0">
+            <img class="level-img" src="images/foundation-img-4.webp" alt="Senior School students" loading="lazy" />
+            <a href="#" class="level-arrow" aria-label="Know more about Senior School"
+              ><i class="bi bi-arrow-up-right"></i
+            ></a>
+            <div class="level-head">
+              <span class="level-tag">Classes IX – XII</span>
+              <h3>Senior School</h3>
+            </div>
+            <div class="level-desc">
+              <ul>
+                <li>ICSE and ISC academic pathways.</li>
+                <li>Science, Commerce and Humanities streams.</li>
+                <li>Preparation for higher education and future opportunities.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="text-center">
+          <a href="#enquire" class="btn-enquire">
+            Apply Now
+            <span class="arrow"><i class="bi bi-arrow-up-right"></i><i class="bi bi-arrow-up-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 4 : BOARDING + LIFE BEYOND CLASSROOM ================= -->
+    <section class="boarding" id="boarding">
+      <!-- right top decoration image (you add) -->
+      <img class="boarding-deco" src="images/bg-shap-2.svg" alt="" onerror="this.style.display = 'none'" />
+
+      <div class="container-cb position-relative">
+        <div class="row g-3 align-items-start sec-head">
+          <div class="col-12 col-lg-6">
+            <span class="pill"><i class="bi bi-bar-chart-fill"></i>Boarding Life &amp; Campus Experience</span>
+            <h2>A Home Away From Home</h2>
+          </div>
+          <div class="col-12 col-lg-6">
+            <p class="sec-desc ms-lg-auto">
+              Cambrian Hall provides a safe and comfortable boarding environment where students learn, live and grow
+              through academics, activities and everyday experiences.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="sub-title"><span class="sub-line"></span>A Safe &amp; Supportive Boarding Environment</h3>
+
+        <!-- 6 feature cards (white icons – add your own) -->
+        <div class="feature-grid">
+          <div class="feature-card">
+            <span class="f-icon"><img src="images/bording-icon-6.svg" alt="" /></span>
+            <span class="f-num">01</span>
+            <p>Separate boys’ and girls’ dormitories</p>
+          </div>
+          <div class="feature-card">
+            <span class="f-icon"><img src="images/bording-icon-1.svg" alt="" /></span>
+            <span class="f-num">02</span>
+            <p>24/7 security and CCTV surveillance</p>
+          </div>
+          <div class="feature-card">
+            <span class="f-icon"><img src="images/bording-icon-2.svg" alt="" /></span>
+            <span class="f-num">03</span>
+            <p>Hygienic dining and nutritious meals</p>
+          </div>
+          <div class="feature-card">
+            <span class="f-icon"><img src="images/bording-icon-3.svg" alt="" /></span>
+            <span class="f-num">04</span>
+            <p>Medical care and counselling</p>
+          </div>
+          <div class="feature-card">
+            <span class="f-icon"><img src="images/bording-icon-4.svg" alt="" /></span>
+            <span class="f-num">05</span>
+            <p>Supervised study sessions</p>
+          </div>
+          <div class="feature-card">
+            <span class="f-icon"><img src="images/bording-icon-5.svg" alt="" /></span>
+            <span class="f-num">06</span>
+            <p>Weekend outings and recreation</p>
+          </div>
+        </div>
+
+        <!-- Life Beyond the Classroom -->
+        <div class="life-card">
+          <!-- fade slider: changes every 2s (data-interval in ms) -->
+          <div class="life-media fade-slider" data-fade-slider data-interval="2000">
+            <img class="fade-slide active" src="images/classrom-img-1.webp" alt="Students playing table tennis" />
+            <img class="fade-slide" src="images/classrom-img-2.webp" alt="Students in a creative arts class" />
+            <img class="fade-slide" src="images/classrom-img-3.webp" alt="Modern classroom facilities" />
+            <img class="fade-slide" src="images/classrom-img-4.webp" alt="Students in a learning session" />
+          </div>
+
+          <div class="life-body">
+            <div class="life-top">
+              <h3>Life Beyond the Classroom</h3>
+              <span>Students also explore their interests through:</span>
+            </div>
+
+            <div class="life-grid">
+              <div class="life-item">
+                <img class="l-icon" src="images/clasrom-icon-1.svg" alt="" />
+                <h4>Sports</h4>
+                <p>Cricket, football, basketball and badminton.</p>
+              </div>
+              <div class="life-item">
+                <img class="l-icon" src="images/clasrom-icon-2.svg" alt="" />
+                <h4>Creative Arts</h4>
+                <p>Music, dance and drama.</p>
+              </div>
+              <div class="life-item">
+                <img class="l-icon" src="images/clasrom-icon-3.svg" alt="" />
+                <h4>Modern Facilities</h4>
+                <p>Smart classrooms, science labs, AI and Robotics Lab and library.</p>
+              </div>
+              <div class="life-item">
+                <img class="l-icon" src="images/clasrom-icon-4.svg" alt="" />
+                <h4>SEEL Learning</h4>
+                <p>Self-awareness, empathy and social-emotional development.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="legacy" id="admissions">
+      <div class="container-cb">
+        <div class="legacy-grid">
+          <!-- Text -->
+          <div class="legacy-text" data-reveal>
+            <div class="tag-row">
+              <span class="pill"><i class="bi bi-bar-chart-fill"></i>Admissions &amp; Contact</span>
+              <!-- decoration image (you add) -->
+              <img class="legacy-deco" src="images/bg-shap-2.svg" alt="" onerror="this.style.display = 'none'" />
+            </div>
+            <h2>Be a Part of the Cambrian Hall Legacy</h2>
+            <p class="legacy-desc">
+              Give your child the opportunity to learn in an environment shaped by educational experience since 1954 and
+              a commitment to all-round development.
+            </p>
+            <p class="legacy-strong">
+              Explore admissions at Cambrian Hall and take the first step towards your child’s future.
+            </p>
+            <div class="legacy-btns">
+              <a href="#enquire" class="btn-enquire">
+                Enquire Now
+                <span class="arrow"><i class="bi bi-arrow-up-right"></i><i class="bi bi-arrow-up-right"></i></span>
+              </a>
+              <a href="#enquire" class="btn-outline-cb">Schedule a School Visit</a>
+            </div>
+          </div>
+
+          <!-- Student image (you add) -->
+          <div class="legacy-media" data-reveal style="--i: 2">
+            <div class="legacy-photo">
+              <img src="images/student-img.webp" alt="Cambrian Hall student" loading="lazy" />
+            </div>
+            <div class="legacy-badge">
+              <strong>70+ Years</strong>
+              <span>Cambrian Hall, Dehradun</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admission process (plays when it enters the screen) -->
+        <div class="process-panel" data-reveal>
+          <h3>Admission Process</h3>
+          <div class="process">
+            <div class="step" style="--i: 0">
+              <div class="step-head"><span class="step-num">01</span><span class="step-line"></span></div>
+              <h4>Registration</h4>
+              <p>Complete the admission registration process.</p>
+            </div>
+            <div class="step" style="--i: 1">
+              <div class="step-head"><span class="step-num">02</span><span class="step-line"></span></div>
+              <h4>Assessment</h4>
+              <p>Appear for an entrance examination or interaction, depending on the class.</p>
+            </div>
+            <div class="step" style="--i: 2">
+              <div class="step-head"><span class="step-num">03</span><span class="step-line"></span></div>
+              <h4>Interaction</h4>
+              <p>Attend the interaction with the school authorities, wherever applicable.</p>
+            </div>
+            <div class="step" style="--i: 3">
+              <div class="step-head"><span class="step-num">04</span><span class="step-line"></span></div>
+              <h4>Confirmation</h4>
+              <p>Complete the admission formalities after selection.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 6 : FAQ ================= -->
+    <section class="faq" id="faq">
+      <div class="container-cb">
+        <div class="faq-wrap">
+          <div class="faq-left" data-reveal>
+            <span class="pill"><i class="bi bi-bar-chart-fill"></i>FAQs</span>
+            <h2>Frequently Asked Questions</h2>
+            <a href="#enquire" class="btn-enquire">
+              Apply Now
+              <span class="arrow"><i class="bi bi-arrow-up-right"></i><i class="bi bi-arrow-up-right"></i></span>
+            </a>
+          </div>
+
+          <!-- Bootstrap collapse = accordion (one open at a time) -->
+          <div class="faq-list" id="faqList" data-reveal style="--i: 2">
+            <div class="faq-item">
+              <h3>
+                <button
+                  class="faq-q"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq-1"
+                  aria-expanded="true"
+                  aria-controls="faq-1"
+                >
+                  <span class="faq-num">01</span>
+                  <span class="faq-text">Which classes does Cambrian Hall offer?</span>
+                  <span class="faq-toggle" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div id="faq-1" class="collapse show" data-bs-parent="#faqList">
+                <div class="faq-a"><p>The school offers education from Nursery to Class XII.</p></div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button
+                  class="faq-q collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq-2"
+                  aria-expanded="false"
+                  aria-controls="faq-2"
+                >
+                  <span class="faq-num">02</span>
+                  <span class="faq-text">Is Cambrian Hall a day school or a boarding school?</span>
+                  <span class="faq-toggle" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div id="faq-2" class="collapse" data-bs-parent="#faqList">
+                <div class="faq-a"><p>Cambrian Hall offers both day schooling and residential facilities.</p></div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button
+                  class="faq-q collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq-3"
+                  aria-expanded="false"
+                  aria-controls="faq-3"
+                >
+                  <span class="faq-num">03</span>
+                  <span class="faq-text">Which curriculum does the school follow?</span>
+                  <span class="faq-toggle" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div id="faq-3" class="collapse" data-bs-parent="#faqList">
+                <div class="faq-a">
+                  <p>Cambrian Hall follows the CISCE curriculum, offering ICSE and ISC education.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button
+                  class="faq-q collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq-4"
+                  aria-expanded="false"
+                  aria-controls="faq-4"
+                >
+                  <span class="faq-num">04</span>
+                  <span class="faq-text">Where is Cambrian Hall located?</span>
+                  <span class="faq-toggle" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div id="faq-4" class="collapse" data-bs-parent="#faqList">
+                <div class="faq-a">
+                  <p>The school is located in Garhi Cantt, Dehradun, Uttarakhand.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer" id="footer">
+      <div class="container-cb footer-inner">
+        <!-- Affiliation bar -->
+        <div class="affil-bar reveal" style="--d: 0s">
+          <span class="affil-label">Affiliated to &amp; Recognised by</span>
+          <span class="affil-sep"></span>
+          <div class="affil-logos">
+            <img src="images/footer-logo-1.svg" alt="CISCE" class="affil-cisce" />
+            <span class="affil-sep d-none d-sm-block"></span>
+            <img src="images/footer-logo-2.svg" alt="Cambridge" class="affil-camb" />
+          </div>
+        </div>
+
+        <!-- Main columns -->
+        <div class="row g-4 g-lg-5 footer-main">
+          <!-- Brand -->
+          <div class="col-12 col-lg-4 reveal" style="--d: 0.1s">
+            <a href="#" class="footer-logo">
+              <img src="images/logo.svg" alt="Cambrian Hall – To Greater Heights" />
+            </a>
+            <p class="footer-about">
+              A co-educational day &amp; boarding school in Dehradun, educating young minds since 1954.
+            </p>
+          </div>
+
+          <!-- Contact -->
+          <div class="col-12 col-md-7 col-lg-5 reveal" style="--d: 0.2s">
+            <h4 class="f-title">Contact Us</h4>
+            <ul class="contact-list">
+              <li>
+                <span class="c-label">Address</span>
+                <span class="c-val">13, Young Road, Garhi Cantt, Dehradun, Uttarakhand – 248003</span>
+              </li>
+              <li>
+                <span class="c-label">Phone</span>
+                <a class="c-val" href="tel:01352753252">0135-2753252</a>
+              </li>
+              <li>
+                <span class="c-label">Boarding Enquiries</span>
+                <a class="c-val" href="tel:+917456064141">+91 7456 064 141</a>
+              </li>
+              <li>
+                <span class="c-label">Email</span>
+                <a class="c-val" href="mailto:info@cambrianhall.in">info@cambrianhall.in</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Admissions -->
+          <div class="col-12 col-md-5 col-lg-3 reveal" style="--d: 0.3s">
+            <h4 class="f-title">Admissions</h4>
+            <ul class="adm-list">
+              <li>
+                <a href="#enquire">Admission Enquiry <i class="bi bi-arrow-up-right"></i></a>
+              </li>
+              <li>
+                <a href="#enquire">Apply for Admission <i class="bi bi-arrow-up-right"></i></a>
+              </li>
+              <li>
+                <a href="#enquire">Schedule a School Visit <i class="bi bi-arrow-up-right"></i></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="footer-bottom reveal" style="--d: 0.4s">
+          <span>© 2026 Cambrian Hall. All Rights Reserved.</span>
+          <span class="fb-sep"></span>
+          <span class="dev"
+            >Designed and Developed by
+            <span target="_blank" rel="noopener" class="dev-pill">Mediagarh</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Skyline image: slides up from -20% to 0% -->
+      <div class="footer-skyline" aria-hidden="true">
+        <img src="images/footercutout-img.webp" alt="" loading="lazy" />
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
