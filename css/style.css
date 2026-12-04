@@ -543,6 +543,27 @@ h4 {
 .enq-tab:hover {
   background: #ffd333;
 }
+.call-btn {
+  width: 46px;
+  height: 46px;
+  margin-right: 4px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: #fff;
+  background: var(--navy);
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(10, 38, 69, 0.4);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+.call-btn:hover {
+  color: #fff;
+  background: var(--accent);
+  transform: scale(1.08);
+}
 .wa-btn {
   width: 46px;
   height: 46px;
@@ -1726,7 +1747,7 @@ a.c-val:hover {
 .footer-skyline {
   position: relative;
   z-index: 1;
-  height: clamp(130px, 17vw, 300px);
+  height: clamp(130px, 22vw, 400px);
   margin-top: -20px;
   overflow: hidden;
   pointer-events: none;
@@ -2236,7 +2257,8 @@ a.c-val:hover {
     transition: none !important;
   }
   .hero-badge .dot,
-  .wa-btn {
+  .wa-btn,
+  .call-btn {
     animation: none;
   }
   .fade-slide,

@@ -10,7 +10,7 @@
   }
 
   if (video) {
-    const HIDE_AT = 6.5; // seconds before end (7s video → hide at 6.5s)
+    const HIDE_AT = 3.8; // seconds (4s video → hide at 3.8s)
 
     video.addEventListener('timeupdate', function () {
       if (video.currentTime >= HIDE_AT) hide();
@@ -205,4 +205,117 @@
   );
 
   els.forEach((el) => io.observe(el));
+})();
+
+/* ===== Enquiry Form — CRM API Submit ===== */
+(function () {
+  const form = document.getElementById('enqForm');
+  if (!form) return;
+
+  const btn = document.getElementById('enqSubmit');
+  const API_URL = 'https://crm.mediagarh.com/CRM/api/leads/create';
+  const SECRET = 'b62d20f5cd5e82d3ee1cfe7fc85cccbbe43db37e36830923557c912602afe023';
+  const FORM_ID = 104;
+
+  // Read UTM params from current URL
+  function getUTM(key) {
+    return new URLSearchParams(window.location.search).get(key) || '';
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const name = form.enqName.value.trim();
+    const email = form.enqEmail.value.trim();
+    const phone = form.enqPhone.value.trim();
+    const cls = form.enqClass.value.trim();
+
+    // Basic validation
+    if (!name || !email || !phone || !cls) {
+      alert('Please fill in all fields.');
+      return;
+    }
+
+    // Split name into first / last
+    const parts = name.split(' ');
+    const firstName = parts[0];
+    const lastName = parts.slice(1).join(' ') || parts[0];
+
+    // Loading state
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+
+    const payload = {
+      form_id: FORM_ID,
+      secret: SECRET,
+      first_name: firstName,
+      last_name: lastName,
+      email: email,
+      phone: phone,
+      utm_source: getUTM('utm_source'),
+      utm_medium: getUTM('utm_medium'),
+      utm_campaign: getUTM('utm_campaign'),
+      landing_url: window.location.href,
+      referrer_url: document.referrer || '',
+      custom_fields: {
+        field_field_1796371314310_hvb9n: {
+          label: 'Name',
+          type: 'text',
+          value: name,
+          map_to: 'first_name'
+        },
+        field_field_1796371314690_6rs85: {
+          label: 'Email Address',
+          type: 'email',
+          value: email,
+          map_to: 'email'
+        },
+        field_field_1796371315040_snxgx: {
+          label: 'Phone Number',
+          type: 'phone',
+          value: phone,
+          map_to: 'phone_number'
+        },
+        field_field_1796371326390_eibuh: {
+          label: 'State',
+          type: 'text',
+          value: 'Sample',
+          map_to: 'state'
+        },
+        field_field_1796371326825_7enmd: {
+          label: 'City',
+          type: 'text',
+          value: 'Sample',
+          map_to: 'city'
+        },
+        field_field_1796371329773_nxcx2: {
+          label: 'Class Applying For',
+          type: 'select',
+          value: cls,
+          map_to: 'class'
+        }
+      }
+    };
+
+    try {
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Api-Key': SECRET
+        },
+        body: JSON.stringify(payload)
+      });
+    } catch (_) {
+      // Silently continue — still redirect on network error
+    } finally {
+      // Redirect to thank-you with user details as query params
+      const params = new URLSearchParams({
+        name: name,
+        email: email,
+        phone: phone
+      });
+      window.location.href = 'thank-you?' + params.toString();
+    }
+  });
 })();
