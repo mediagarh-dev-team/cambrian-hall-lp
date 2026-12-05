@@ -590,6 +590,10 @@ h4 {
     box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
   }
 }
+
+.admission-enq-text {
+  font-size: 16px !important;
+}
 .enq-panel {
   position: relative;
   width: var(--panel-w);
@@ -635,7 +639,7 @@ h4 {
   color: var(--accent);
 }
 .enq-title {
-  font-size: 28px;
+  font-size: 13px;
   font-weight: 500;
   margin: 10px 0 22px;
 }
@@ -1987,7 +1991,7 @@ a.c-val:hover {
     visibility: visible;
   }
   .enq-title {
-    font-size: 24px;
+    font-size: 13px;
   }
 
   /* Boarding */
