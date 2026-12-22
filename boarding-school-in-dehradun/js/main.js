@@ -53,14 +53,13 @@ addEventListener('keydown', (e) => {
 /* ---------- validation helpers ---------- */
 const NAME_RE = /^[A-Za-z][A-Za-z .'\-]{2,59}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
-const PHONE_RE = /^(\+?91[\s-]?)?[6-9]\d{9}$/;
+const PHONE_RE = /^[6-9]\d{9}$/; // exactly 10 digits, no +91
 
 function setErr(el, msg) {
-  const label = el.closest('label');
-  let small = label.querySelector('small');
-  if (!small) {
+  let small = el.nextElementSibling;
+  if (!(small && small.tagName === 'SMALL')) {
     small = document.createElement('small');
-    label.append(small);
+    el.insertAdjacentElement('afterend', small);
   }
   small.textContent = msg || '';
   el.classList.toggle('is-invalid', !!msg);
@@ -80,9 +79,10 @@ function validateField(el) {
       if (!EMAIL_RE.test(v)) return setErr(el, 'Enter a valid email, e.g. name@example.com.');
       return setErr(el, '');
     case 'phone': {
-      if (!v) return setErr(el, 'Please enter your phone number.');
-      const digits = v.replace(/[\s-]/g, '');
-      if (!PHONE_RE.test(digits)) return setErr(el, 'Enter a valid 10-digit Indian mobile number.');
+      if (!v) return setErr(el, 'Please enter your mobile number.');
+      const digits = v.replace(/\D/g, '');
+      if (v.includes('+') || v.length !== digits.length) return setErr(el, 'Enter 10 digits only, without +91.');
+      if (!PHONE_RE.test(digits)) return setErr(el, 'Enter a valid 10-digit mobile number.');
       return setErr(el, '');
     }
     case 'state':
@@ -130,7 +130,7 @@ function buildPayload(data) {
     first_name: data.name,
     last_name: '',
     email: data.email,
-    phone: data.phone.replace(/[\s-]/g, ''),
+    phone: data.phone.replace(/\D/g, ''),
     utm_source: utm('source'),
     utm_medium: utm('medium'),
     utm_campaign: utm('campaign'),
@@ -175,7 +175,7 @@ form.addEventListener('submit', async (e) => {
     // user ko thank-you page par le jaate hain (main page jaisa hi flow)
     console.error('Lead submit failed:', err);
   } finally {
-    // Thank-you page par user details URL params ke through
+    // Main (root) thank-you page par redirect — boarding ka alag page nahi
     const params = new URLSearchParams({
       name: data.name.trim(),
       email: data.email.trim(),
@@ -184,6 +184,6 @@ form.addEventListener('submit', async (e) => {
       state: data.state.trim(),
       city: data.city.trim(),
     });
-    window.location.href = 'thank-you?' + params.toString();
+    window.location.href = '../thank-you?' + params.toString();
   }
 });
